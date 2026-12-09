@@ -1,6 +1,6 @@
 # Monster Battle — PHP startproject
 
-De startgame toont een battle-interface met lokale monsterillustraties, HP-balken en knoppen, maar **het vechtsysteem werkt nog niet**. Dat programmeren jullie zelf.
+Deze Sprint 1-versie is een speelbare, procedurele PHP-battle. De HP, het reserve-monster, de winnaar en de battle-log worden in een PHP-sessie opgeslagen.
 
 ## Starten
 ```bash
@@ -15,7 +15,7 @@ Open http://localhost:8000 vanuit de map `starter-project`.
 
 ## Bestanden
 - `index.php`: presentatie en HTML-knoppen.
-- `src/game.php`: procedurele functies met TODO's.
+- `src/game.php`: procedurele functies voor het spelverloop.
 - `public/style.css`: styling van de battle-interface.
 - `public/assets/`: originele placeholder-SVG's; noteer externe assets met bron/licentie.
 

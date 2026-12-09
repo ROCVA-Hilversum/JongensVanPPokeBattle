@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $game = $_SESSION['game'];
 $player = $game['player'];
 $opponent = $game['opponent'];
+$isFinished = $game['winner'] !== null;
 ?>
 <!doctype html>
 <html lang="nl">
@@ -25,7 +26,7 @@ $opponent = $game['opponent'];
 </head>
 <body>
 <main class="game-shell">
-  <header class="game-header"><div><span class="eyebrow">Monster Battle Academy</span><h1>Battle Arena</h1><p>Bouw deze game zelf verder met PHP!</p></div><div class="round-label">TRAINER BATTLE</div></header>
+  <header class="game-header"><div><span class="eyebrow">Monster Battle Academy</span><h1>Battle Arena</h1><p>Sprint 1 - procedurele PHP-battle</p></div><div class="round-label">TRAINER BATTLE</div></header>
   <div class="arena">
     <section class="fighter opponent" aria-label="Tegenstander">
       <div class="health-card"><strong><?= htmlspecialchars((string)$opponent['name'], ENT_QUOTES, 'UTF-8') ?></strong><div class="health-track"><div class="health-fill" style="width:<?= max(0,min(100,(int)($opponent['hp'] / max(1,$opponent['max_hp']) * 100))) ?>%"></div></div><small><?= (int)$opponent['hp'] ?> / <?= (int)$opponent['max_hp'] ?> HP</small></div>
@@ -40,9 +41,21 @@ $opponent = $game['opponent'];
       <div class="health-card"><strong><?= htmlspecialchars((string)$player['name'], ENT_QUOTES, 'UTF-8') ?></strong><div class="health-track"><div class="health-fill" style="width:<?= max(0,min(100,(int)($player['hp'] / max(1,$player['max_hp']) * 100))) ?>%"></div></div><small><?= (int)$player['hp'] ?> / <?= (int)$player['max_hp'] ?> HP</small></div>
     </section>
   </div>
-  <section class="controls"><div class="battle-log" aria-live="polite"><strong>BATTLE LOG</strong><p><?= htmlspecialchars((string)$game['message'], ENT_QUOTES, 'UTF-8') ?></p></div>
-  <form class="actions" method="post"><button type="submit" name="action" value="attack" class="primary">⚡ Aanvallen</button><button type="submit" name="action" value="switch">↔ Wisselen</button><button type="submit" name="action" value="reset">↻ Opnieuw</button></form></section>
-  <p class="hint">De knoppen zijn zichtbaar, maar de spelregels werken nog niet. Die programmeer je zelf!</p>
+  <section class="controls"><div class="battle-log" aria-live="polite"><strong>BATTLE LOG</strong>
+    <?php foreach (array_slice($game['log'], -4) as $logMessage): ?>
+      <p><?= htmlspecialchars((string)$logMessage, ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endforeach; ?>
+  </div>
+  <form class="actions" method="post">
+    <button type="submit" name="action" value="attack" class="primary"<?= $isFinished ? ' disabled' : '' ?>>⚡ Aanvallen</button>
+    <button type="submit" name="action" value="switch"<?= $isFinished ? ' disabled' : '' ?>>↔ Wisselen</button>
+    <button type="submit" name="action" value="reset">↻ Opnieuw</button>
+  </form></section>
+  <?php if ($isFinished): ?>
+    <p class="hint">Het gevecht is afgelopen: <?= $game['winner'] === 'player' ? 'jij hebt gewonnen!' : 'de tegenstander heeft gewonnen.' ?> Kies Opnieuw.</p>
+  <?php else: ?>
+    <p class="hint">Aanvallen verlaag de HP van je tegenstander. De tegenstander valt daarna terug.</p>
+  <?php endif; ?>
 </main>
 </body>
 </html>
