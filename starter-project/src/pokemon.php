@@ -46,31 +46,56 @@ function getFallbackPokemon(): array
     ];
 
     $moveInfo = [
-        'tackle' => ['Normal', 40, 100, 35], 'growl' => ['Normal', null, 100, 40],
-        'vine-whip' => ['Grass', 45, 100, 25], 'razor-leaf' => ['Grass', 55, 95, 25],
-        'solar-beam' => ['Grass', 120, 100, 10], 'scratch' => ['Normal', 40, 100, 35],
-        'ember' => ['Fire', 40, 100, 25], 'fire-spin' => ['Fire', 35, 85, 15],
-        'flamethrower' => ['Fire', 90, 100, 15], 'wing-attack' => ['Flying', 60, 100, 35],
-        'tail-whip' => ['Normal', null, 100, 30], 'water-gun' => ['Water', 40, 100, 25],
-        'bubble-beam' => ['Water', 65, 100, 20], 'hydro-pump' => ['Water', 110, 80, 5],
-        'string-shot' => ['Bug', null, 95, 40], 'bug-bite' => ['Bug', 60, 100, 20],
-        'electroweb' => ['Electric', 55, 95, 15], 'gust' => ['Flying', 40, 100, 35],
-        'confusion' => ['Psychic', 50, 100, 25], 'psybeam' => ['Psychic', 65, 100, 20],
-        'poison-sting' => ['Poison', 15, 100, 35], 'harden' => ['Normal', null, null, 30],
-        'fury-attack' => ['Normal', 15, 85, 20], 'twineedle' => ['Bug', 25, 100, 20],
-        'pin-missile' => ['Bug', 25, 95, 20], 'poison-jab' => ['Poison', 80, 100, 20],
-        'quick-attack' => ['Normal', 40, 100, 30], 'bite' => ['Dark', 60, 100, 25],
-        'hyper-fang' => ['Normal', 80, 90, 15], 'peck' => ['Flying', 35, 100, 35],
-        'leer' => ['Normal', null, 100, 30], 'drill-peck' => ['Flying', 80, 100, 20],
-        'agility' => ['Psychic', null, null, 30], 'wrap' => ['Normal', 15, 90, 20],
-        'glare' => ['Normal', null, 100, 30], 'thunder-shock' => ['Electric', 40, 100, 30],
-        'thunder-wave' => ['Electric', null, 90, 20], 'thunderbolt' => ['Electric', 90, 100, 15],
-        'sand-attack' => ['Ground', null, 100, 15], 'slash' => ['Normal', 70, 100, 20],
-        'double-kick' => ['Fighting', 30, 100, 30], 'horn-attack' => ['Normal', 65, 100, 25],
-        'pound' => ['Normal', 40, 100, 35], 'sing' => ['Normal', null, 55, 15],
-        'double-slap' => ['Normal', 15, 85, 10], 'moonblast' => ['Fairy', 95, 100, 15],
-        'will-o-wisp' => ['Fire', null, 85, 15], 'body-slam' => ['Normal', 85, 100, 15],
-        'sleep-powder' => ['Grass', null, 75, 15], 'earthquake' => ['Ground', 100, 100, 10]
+        'tackle' => ['Normal', 40, 100, 35, 'physical', null],
+        'growl' => ['Normal', null, 100, 40, 'status', 'Lowers the target’s Attack.'],
+        'vine-whip' => ['Grass', 45, 100, 25, 'physical', null],
+        'razor-leaf' => ['Grass', 55, 95, 25, 'physical', 'High critical-hit chance.'],
+        'solar-beam' => ['Grass', 120, 100, 10, 'special', 'Charges on the first turn.'],
+        'scratch' => ['Normal', 40, 100, 35, 'physical', null],
+        'ember' => ['Fire', 40, 100, 25, 'special', 'May burn the target.'],
+        'fire-spin' => ['Fire', 35, 85, 15, 'special', 'Traps the target briefly.'],
+        'flamethrower' => ['Fire', 90, 100, 15, 'special', 'May burn the target.'],
+        'wing-attack' => ['Flying', 60, 100, 35, 'physical', null],
+        'tail-whip' => ['Normal', null, 100, 30, 'status', 'Lowers the target’s Defense.'],
+        'water-gun' => ['Water', 40, 100, 25, 'special', null],
+        'bubble-beam' => ['Water', 65, 100, 20, 'special', 'May lower the target’s Speed.'],
+        'hydro-pump' => ['Water', 110, 80, 5, 'special', null],
+        'string-shot' => ['Bug', null, 95, 40, 'status', 'Lowers the target’s Speed.'],
+        'bug-bite' => ['Bug', 60, 100, 20, 'physical', null],
+        'electroweb' => ['Electric', 55, 95, 15, 'special', 'Lowers the target’s Speed.'],
+        'gust' => ['Flying', 40, 100, 35, 'special', null],
+        'confusion' => ['Psychic', 50, 100, 25, 'special', 'May confuse the target.'],
+        'psybeam' => ['Psychic', 65, 100, 20, 'special', 'May confuse the target.'],
+        'poison-sting' => ['Poison', 15, 100, 35, 'physical', 'May poison the target.'],
+        'harden' => ['Normal', null, 100, 30, 'status', 'Raises the user’s Defense.'],
+        'fury-attack' => ['Normal', 15, 85, 20, 'physical', 'Hits 2–5 times.'],
+        'twineedle' => ['Bug', 25, 100, 20, 'physical', 'Hits twice; may poison the target.'],
+        'pin-missile' => ['Bug', 25, 95, 20, 'physical', 'Hits 2–5 times.'],
+        'poison-jab' => ['Poison', 80, 100, 20, 'physical', 'May poison the target.'],
+        'quick-attack' => ['Normal', 40, 100, 30, 'physical', 'Usually moves first.'],
+        'bite' => ['Dark', 60, 100, 25, 'physical', 'May make the target flinch.'],
+        'hyper-fang' => ['Normal', 80, 90, 15, 'physical', 'May make the target flinch.'],
+        'peck' => ['Flying', 35, 100, 35, 'physical', null],
+        'leer' => ['Normal', null, 100, 30, 'status', 'Lowers the target’s Defense.'],
+        'drill-peck' => ['Flying', 80, 100, 20, 'physical', null],
+        'agility' => ['Psychic', null, 100, 30, 'status', 'Raises the user’s Speed.'],
+        'wrap' => ['Normal', 15, 90, 20, 'physical', 'Traps the target briefly.'],
+        'glare' => ['Normal', null, 100, 30, 'status', 'May paralyze the target.'],
+        'thunder-shock' => ['Electric', 40, 100, 30, 'special', 'May paralyze the target.'],
+        'thunder-wave' => ['Electric', null, 90, 20, 'status', 'Paralyzes the target.'],
+        'thunderbolt' => ['Electric', 90, 100, 15, 'special', 'May paralyze the target.'],
+        'sand-attack' => ['Ground', null, 100, 15, 'status', 'Lowers the target’s accuracy.'],
+        'slash' => ['Normal', 70, 100, 20, 'physical', 'High critical-hit chance.'],
+        'double-kick' => ['Fighting', 30, 100, 30, 'physical', 'Hits twice.'],
+        'horn-attack' => ['Normal', 65, 100, 25, 'physical', null],
+        'pound' => ['Normal', 40, 100, 35, 'physical', null],
+        'sing' => ['Normal', null, 55, 15, 'status', 'Puts the target to sleep.'],
+        'double-slap' => ['Normal', 15, 85, 10, 'physical', 'Hits 2–5 times.'],
+        'moonblast' => ['Fairy', 95, 100, 15, 'special', 'May lower the target’s Special Attack.'],
+        'will-o-wisp' => ['Fire', null, 85, 15, 'status', 'Burns the target.'],
+        'body-slam' => ['Normal', 85, 100, 15, 'physical', 'May paralyze the target.'],
+        'sleep-powder' => ['Grass', null, 75, 15, 'status', 'Puts the target to sleep.'],
+        'earthquake' => ['Ground', 100, 100, 10, 'physical', null]
     ];
 
     $pokemon = [];
@@ -86,13 +111,15 @@ function getFallbackPokemon(): array
 
         $moves = [];
         foreach ($moveNames as $moveName) {
-            [$type, $power, $accuracy, $pp] = $moveInfo[$moveName];
+            [$type, $power, $accuracy, $pp, $category, $effect] = $moveInfo[$moveName];
             $moves[] = [
                 'name' => ucwords(str_replace('-', ' ', $moveName)),
                 'type' => $type,
                 'power' => $power,
                 'accuracy' => $accuracy,
-                'pp' => $pp
+                'category' => $category,
+                'pp' => $pp,
+                'effect' => $effect
             ];
         }
 
@@ -109,6 +136,46 @@ function getFallbackPokemon(): array
     }
 
     return $pokemon;
+}
+
+function getTypeEffectiveness(string $moveType, array $defenderTypes): float
+{
+    $moveType = ucfirst(strtolower($moveType));
+    $defenderTypes = array_map(static fn(string $type): string => ucfirst(strtolower($type)), $defenderTypes);
+    $chart = [
+        'Normal' => ['weak' => ['Rock', 'Steel'], 'immune' => ['Ghost']],
+        'Fire' => ['strong' => ['Grass', 'Ice', 'Bug', 'Steel'], 'weak' => ['Fire', 'Water', 'Rock', 'Dragon']],
+        'Water' => ['strong' => ['Fire', 'Ground', 'Rock'], 'weak' => ['Water', 'Grass', 'Dragon']],
+        'Electric' => ['strong' => ['Water', 'Flying'], 'weak' => ['Electric', 'Grass', 'Dragon'], 'immune' => ['Ground']],
+        'Grass' => ['strong' => ['Water', 'Ground', 'Rock'], 'weak' => ['Fire', 'Grass', 'Poison', 'Flying', 'Bug', 'Dragon', 'Steel']],
+        'Ice' => ['strong' => ['Grass', 'Ground', 'Flying', 'Dragon'], 'weak' => ['Fire', 'Water', 'Ice', 'Steel']],
+        'Fighting' => ['strong' => ['Normal', 'Ice', 'Rock', 'Dark', 'Steel'], 'weak' => ['Poison', 'Flying', 'Psychic', 'Bug', 'Fairy'], 'immune' => ['Ghost']],
+        'Poison' => ['strong' => ['Grass', 'Fairy'], 'weak' => ['Poison', 'Ground', 'Rock', 'Ghost'], 'immune' => ['Steel']],
+        'Ground' => ['strong' => ['Fire', 'Electric', 'Poison', 'Rock', 'Steel'], 'weak' => ['Grass', 'Bug'], 'immune' => ['Flying']],
+        'Flying' => ['strong' => ['Grass', 'Fighting', 'Bug'], 'weak' => ['Electric', 'Rock', 'Steel']],
+        'Psychic' => ['strong' => ['Fighting', 'Poison'], 'weak' => ['Steel'], 'immune' => ['Dark']],
+        'Bug' => ['strong' => ['Grass', 'Psychic', 'Dark'], 'weak' => ['Fire', 'Fighting', 'Poison', 'Flying', 'Ghost', 'Steel', 'Fairy']],
+        'Rock' => ['strong' => ['Fire', 'Ice', 'Flying', 'Bug'], 'weak' => ['Fighting', 'Ground', 'Steel']],
+        'Ghost' => ['strong' => ['Psychic', 'Ghost'], 'weak' => ['Dark'], 'immune' => ['Normal']],
+        'Dragon' => ['strong' => ['Dragon'], 'weak' => ['Steel'], 'immune' => ['Fairy']],
+        'Dark' => ['strong' => ['Psychic', 'Ghost'], 'weak' => ['Fighting', 'Dark', 'Fairy']],
+        'Steel' => ['strong' => ['Ice', 'Rock', 'Fairy'], 'weak' => ['Fire', 'Water', 'Electric', 'Steel']],
+        'Fairy' => ['strong' => ['Fighting', 'Dragon', 'Dark'], 'weak' => ['Fire', 'Poison', 'Steel']]
+    ];
+
+    $effectiveness = 1.0;
+    foreach ($defenderTypes as $defenderType) {
+        if (in_array($defenderType, $chart[$moveType]['immune'] ?? [], true)) {
+            return 0.0;
+        }
+        if (in_array($defenderType, $chart[$moveType]['strong'] ?? [], true)) {
+            $effectiveness *= 2.0;
+        } elseif (in_array($defenderType, $chart[$moveType]['weak'] ?? [], true)) {
+            $effectiveness *= 0.5;
+        }
+    }
+
+    return $effectiveness;
 }
 
 function getFallbackPokemonByIds(array $ids): ?array
