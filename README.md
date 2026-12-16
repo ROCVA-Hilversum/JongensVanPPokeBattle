@@ -33,8 +33,7 @@ Of starten met XAMPP of Laragon
 ```
 Open daarna http://localhost:8000.
 
-Het starterproject is expres **nog niet speelbaar**: de game-logica moet worden gebouwd door studenten.
-In Sprint 1 is OOP verboden; vanaf Sprint 2 is de omzetting naar objecten de hoofdopdracht.
+Het starterproject bevat een speelbare procedurele battle met een team builder: kies zes Pokémon op level 50, bekijk hun details en wissel tijdens de battle door je team. In Sprint 1 is OOP verboden; vanaf Sprint 2 is de omzetting naar objecten de hoofdopdracht.
 
 ## Assets
 De HTML-opdrachten verwijzen naar publieke Pokémon-sprites (PokeAPI). De startergame gebruikt lokale, eigen placeholder-SVG's. Controleer auteursrecht en schoolbeleid bij externe Pokémon-assets; maak bij publicatie eventueel eigen monsters.
