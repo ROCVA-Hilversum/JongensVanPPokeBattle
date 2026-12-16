@@ -1,0 +1,214 @@
+{
+  "name": "Monster Battle Academy overworld tiles",
+  "tileSize": 16,
+  "margin": 0,
+  "spacing": 1,
+  "spritesheet": {
+    "src": "public/assets/kenney-rpg-urban-tiles.png",
+    "width": 458,
+    "height": 305,
+    "columns": 27,
+    "rows": 18,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-urban-pack"
+  },
+  "ground": {
+    ".": {
+      "name": "grass",
+      "renderer": "grass",
+      "solid": false,
+      "encounter": false,
+      "interactable": false,
+      "layer": "ground"
+    },
+    "p": {
+      "name": "sand-path",
+      "renderer": "path",
+      "solid": false,
+      "encounter": false,
+      "interactable": false,
+      "layer": "ground"
+    },
+    "g": {
+      "name": "tall-grass",
+      "renderer": "tallGrass",
+      "solid": false,
+      "encounter": true,
+      "interactable": true,
+      "layer": "ground"
+    },
+    "f": {
+      "name": "flower-meadow",
+      "renderer": "flowers",
+      "solid": false,
+      "encounter": false,
+      "interactable": false,
+      "layer": "ground"
+    },
+    "w": {
+      "name": "water",
+      "renderer": "water",
+      "solid": true,
+      "encounter": false,
+      "interactable": false,
+      "layer": "ground"
+    },
+    "c": {
+      "name": "cliff",
+      "renderer": "cliff",
+      "solid": true,
+      "encounter": false,
+      "interactable": false,
+      "layer": "ground"
+    },
+    "h": {
+      "name": "healing-center-door",
+      "renderer": "door",
+      "solid": false,
+      "encounter": false,
+      "interactable": true,
+      "action": "heal",
+      "layer": "ground"
+    },
+    "d": {
+      "name": "shop-door",
+      "renderer": "door",
+      "solid": false,
+      "encounter": false,
+      "interactable": true,
+      "action": "shop",
+      "layer": "ground"
+    }
+  },
+  "sprites": {
+    "tree-tall": {
+      "renderer": "atlas",
+      "sourceRect": {
+        "x": 272,
+        "y": 136,
+        "width": 16,
+        "height": 33
+      },
+      "atlasColumns": 1,
+      "atlasRows": 2,
+      "drawWidth": 16,
+      "drawHeight": 32,
+      "solid": true,
+      "footprint": [[0, 1]],
+      "interactable": false,
+      "layer": "overhead"
+    },
+    "tree-cluster": {
+      "renderer": "atlas",
+      "sourceRect": {
+        "x": 323,
+        "y": 136,
+        "width": 33,
+        "height": 33
+      },
+      "atlasColumns": 2,
+      "atlasRows": 2,
+      "drawWidth": 32,
+      "drawHeight": 32,
+      "solid": true,
+      "footprint": [[0, 1], [1, 1]],
+      "interactable": false,
+      "layer": "overhead"
+    },
+    "tree-autumn": {
+      "renderer": "atlas",
+      "sourceRect": {
+        "x": 272,
+        "y": 170,
+        "width": 16,
+        "height": 33
+      },
+      "atlasColumns": 1,
+      "atlasRows": 2,
+      "drawWidth": 16,
+      "drawHeight": 32,
+      "solid": true,
+      "footprint": [[0, 1]],
+      "interactable": false,
+      "layer": "overhead"
+    },
+    "roof-clinic": {
+      "renderer": "atlas",
+      "sourceRect": {
+        "x": 289,
+        "y": 0,
+        "width": 101,
+        "height": 67
+      },
+      "atlasColumns": 6,
+      "atlasRows": 4,
+      "drawWidth": 96,
+      "drawHeight": 64,
+      "solid": true,
+      "footprint": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3]],
+      "interactable": false,
+      "layer": "overhead"
+    },
+    "roof-shop": {
+      "renderer": "atlas",
+      "sourceRect": {
+        "x": 289,
+        "y": 68,
+        "width": 101,
+        "height": 67
+      },
+      "atlasColumns": 6,
+      "atlasRows": 4,
+      "drawWidth": 96,
+      "drawHeight": 64,
+      "solid": true,
+      "footprint": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3]],
+      "interactable": false,
+      "layer": "overhead"
+    },
+    "fence-wood": {
+      "renderer": "atlas",
+      "sourceRect": {
+        "x": 102,
+        "y": 238,
+        "width": 50,
+        "height": 17
+      },
+      "atlasColumns": 3,
+      "atlasRows": 1,
+      "drawWidth": 48,
+      "drawHeight": 16,
+      "solid": true,
+      "footprint": [[0, 0], [1, 0], [2, 0]],
+      "interactable": false,
+      "layer": "environment"
+    },
+    "clinic-wall": {
+      "renderer": "buildingWall",
+      "drawWidth": 96,
+      "drawHeight": 48,
+      "solid": true,
+      "footprint": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2]],
+      "interactable": false,
+      "layer": "environment"
+    },
+    "shop-wall": {
+      "renderer": "buildingWall",
+      "drawWidth": 96,
+      "drawHeight": 48,
+      "solid": true,
+      "footprint": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2]],
+      "interactable": false,
+      "layer": "environment"
+    },
+    "signpost": {
+      "renderer": "sign",
+      "drawWidth": 16,
+      "drawHeight": 24,
+      "solid": true,
+      "footprint": [[0, 0]],
+      "interactable": true,
+      "layer": "environment"
+    }
+  }
+}

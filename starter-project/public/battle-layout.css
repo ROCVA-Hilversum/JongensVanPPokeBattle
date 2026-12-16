@@ -1,0 +1,84 @@
+.battle-shell[hidden],
+.battle-shell .actions [hidden],
+.battle-shell .reset-action[hidden] {
+  display: none !important;
+}
+
+.battle-shell {
+  min-height: 0;
+  overflow-anchor: none;
+}
+
+.battle-shell .arena {
+  height: 470px;
+  min-height: 470px;
+  flex: none;
+}
+
+.battle-shell .fighter {
+  min-height: 175px;
+  flex: 1 1 0;
+}
+
+.battle-shell .monster-image {
+  flex: 0 0 auto;
+}
+
+.battle-shell .health-card {
+  min-height: 96px;
+}
+
+.battle-shell .controls {
+  min-height: 205px;
+  align-items: stretch;
+}
+
+.battle-shell .battle-log {
+  height: 160px;
+  min-height: 160px;
+  overflow: hidden;
+  overflow-anchor: none;
+}
+
+.battle-shell #battle-log-entries {
+  max-height: 110px;
+  overflow-y: auto;
+  overflow-anchor: none;
+}
+
+.battle-shell #battle-log-entries p {
+  overflow-wrap: anywhere;
+}
+
+.battle-shell .actions {
+  grid-auto-rows: minmax(48px, auto);
+}
+
+.battle-shell .reset-action {
+  margin: 0;
+}
+
+.battle-shell #battle-result {
+  min-height: 38px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .battle-shell .arena {
+    height: 390px;
+    min-height: 390px;
+    padding: 15px;
+  }
+
+  .battle-shell .fighter {
+    min-height: 150px;
+  }
+
+  .battle-shell .health-card {
+    min-width: 0;
+  }
+
+  .battle-shell .controls {
+    min-height: 0;
+  }
+}

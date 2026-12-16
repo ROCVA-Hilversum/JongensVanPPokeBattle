@@ -4,7 +4,7 @@
  * Sprint 1: procedurele PHP (arrays en functies), zonder classes.
  */
 
-function startGame(?array $team = null): void
+function startGame(?array $team = null, ?array $opponent = null): void
 {
     if ($team === null) {
         $player = [
@@ -29,19 +29,22 @@ function startGame(?array $team = null): void
         $reserve = array_map('createBattleMonster', array_slice($team, 1));
     }
 
+    $opponent ??= [
+        'name' => 'Steenknal',
+        'hp' => 110,
+        'max_hp' => 110,
+        'attack' => 12,
+        'defense' => 5,
+        'pokemon_id' => 95
+    ];
+
     $_SESSION['game'] = [
         'player' => $player,
         'reserve' => $reserve,
-        'opponent' => [
-            'name' => 'Steenknal',
-            'hp' => 110,
-            'max_hp' => 110,
-            'attack' => 12,
-            'defense' => 5,
-            'pokemon_id' => 95
-        ],
+        'opponent' => $opponent,
         'message' => 'Een wild Steenknal verschijnt!',
         'winner' => null,
+        'source' => 'direct',
         'log' => ['Een wild Steenknal verschijnt!']
     ];
 }

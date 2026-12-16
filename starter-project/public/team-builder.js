@@ -5,6 +5,7 @@
   const slots = document.getElementById('team-slots');
   const counter = document.getElementById('team-count');
   const startButton = document.getElementById('start-battle');
+  const directBattleButton = document.getElementById('start-direct-battle');
   const teamInput = document.getElementById('team-ids');
   const search = document.getElementById('pokemon-search');
   const typeFilter = document.getElementById('type-filter');
@@ -201,6 +202,7 @@
     counter.textContent = `${selectedIds.length}/6 Pokémon geselecteerd`;
     teamInput.value = JSON.stringify(selectedIds);
     startButton.disabled = selectedIds.length !== 6;
+    directBattleButton.disabled = selectedIds.length !== 6;
     renderCards();
   }
 

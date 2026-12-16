@@ -1,0 +1,197 @@
+:root {
+  color-scheme: light;
+  --ink: #25324b;
+  --deep: #17243b;
+  --cream: #fff8df;
+  --gold: #f5ce61;
+  --green: #6da86e;
+}
+
+* { box-sizing: border-box; }
+
+body.overworld-page {
+  min-height: 100vh;
+  margin: 0;
+  padding: 22px;
+  background:
+    radial-gradient(ellipse at top, #526e94 0, transparent 56%),
+    linear-gradient(145deg, #152039, #2c4260);
+  color: var(--ink);
+  font: 15px/1.45 "Courier New", monospace;
+}
+
+.overworld-shell {
+  position: relative;
+  max-width: 930px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 5px solid #e8dfb8;
+  border-radius: 20px;
+  background: #e8edd3;
+  box-shadow: 0 16px 0 #111b31, 0 26px 55px #081020a8;
+}
+
+.start-options { display: grid; gap: 7px; }
+.direct-battle {
+  cursor: pointer;
+  padding: 8px 12px;
+  border: 2px solid #9aa98b;
+  border-radius: 9px;
+  background: #edf2e2;
+  color: #435b4c;
+  font: 700 .78rem "Courier New", monospace;
+}
+.direct-battle:disabled { cursor: not-allowed; opacity: .48; }
+
+.overworld-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 4px solid #344d56;
+  background: #fff8df;
+}
+
+.overworld-header h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 2rem); }
+.overworld-header p { margin: 3px 0 0; color: #64715c; font-size: .85rem; }
+.overworld-eyebrow { color: #71824b; font-size: .7rem; font-weight: 900; letter-spacing: .16em; }
+.overworld-level { padding: 8px 11px; border: 2px solid #977b35; border-radius: 5px; background: var(--gold); font-size: .78rem; font-weight: 900; }
+
+.world-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 18px;
+  color: #eff5da;
+  background: #304b4c;
+  font-size: .72rem;
+  letter-spacing: .04em;
+}
+.world-status strong { color: #f5d875; }
+#world-message { text-align: right; }
+
+.canvas-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #83b969;
+  border-bottom: 4px solid #334b4b;
+}
+
+#overworld-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+  touch-action: none;
+}
+
+.battle-wipe {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(0deg, #10182b 0 16px, #f1cf61 16px 20px, #10182b 20px 36px);
+}
+.battle-wipe.active { animation: battle-wipe .7s steps(6, end) forwards; }
+@keyframes battle-wipe {
+  0% { opacity: 0; transform: scaleY(.02); }
+  35% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+.party-panel { padding: 12px 18px; background: #fff8df; border-bottom: 3px solid #c1bd97; }
+.party-panel h2 { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: .8rem; letter-spacing: .08em; }
+.party-panel h2 span { color: #71806a; font-size: .68rem; font-weight: 400; letter-spacing: 0; }
+.party-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.party-member { min-width: 0; padding: 7px; border: 2px solid #9cac7c; border-radius: 5px; background: #eef0d3; }
+.party-member strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .69rem; }
+.party-member small { display: block; margin-top: 3px; color: #63715c; font-size: .61rem; }
+.party-hp { display: block; height: 6px; margin-top: 5px; overflow: hidden; border: 1px solid #5b6547; background: #d3ccaa; }
+.party-hp i { display: block; height: 100%; background: #6eae59; }
+.party-member[data-fainted="true"] { opacity: .58; }
+.party-member[data-fainted="true"] .party-hp i { background: #ba594d; }
+
+.overworld-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  color: #57664f;
+  background: #e7e9cc;
+  font-size: .64rem;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.d-pad { display: grid; grid-template: repeat(2, 32px) / repeat(3, 38px); gap: 3px; }
+.d-pad button {
+  border: 2px solid #435b54;
+  border-radius: 5px;
+  background: #f7f0d0;
+  color: #293d45;
+  font: 900 14px "Courier New", monospace;
+  box-shadow: 0 2px 0 #a9a487;
+  touch-action: manipulation;
+}
+.d-pad button:active { transform: translateY(2px); box-shadow: none; }
+.d-pad [data-direction="up"] { grid-area: 1 / 2; }
+.d-pad [data-direction="left"] { grid-area: 2 / 1; }
+.d-pad [data-direction="down"] { grid-area: 2 / 2; }
+.d-pad [data-direction="right"] { grid-area: 2 / 3; }
+
+.retro-dialog {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  min-height: 130px;
+  padding: 13px 17px 30px;
+  border: 4px solid #28394b;
+  border-radius: 8px;
+  background: #fff8df;
+  box-shadow: inset 0 0 0 3px #d1c79e, 0 5px 0 #141d2b;
+}
+.retro-dialog[hidden] { display: none; }
+.dialog-speaker { color: #567d50; font-size: .8rem; font-weight: 900; }
+.retro-dialog p { min-height: 32px; margin: 7px 0; font-size: clamp(.85rem, 2.8vw, 1rem); }
+.dialog-actions { position: absolute; right: 12px; bottom: 7px; display: flex; gap: 7px; }
+.dialog-actions button {
+  padding: 4px 8px;
+  border: 1px solid #65745c;
+  border-radius: 4px;
+  background: #f1edcf;
+  color: #28394b;
+  font: 700 .7rem "Courier New", monospace;
+}
+.dialog-actions #dialog-confirm { background: #dcebba; }
+.dialog-hint { position: absolute; bottom: 11px; left: 14px; color: #7d8066; font-size: .58rem; }
+
+.leave-world-form { display: flex; justify-content: flex-end; padding: 0 18px 12px; background: #e7e9cc; }
+.leave-world-form button {
+  border: 0;
+  background: transparent;
+  color: #687258;
+  cursor: pointer;
+  font: 700 .68rem "Courier New", monospace;
+  text-decoration: underline;
+}
+
+@media (max-width: 620px) {
+  body.overworld-page { padding: 7px; }
+  .overworld-shell { border-width: 3px; border-radius: 12px; }
+  .overworld-header { padding: 12px; }
+  .world-status { align-items: flex-start; flex-direction: column; gap: 2px; padding: 7px 11px; }
+  #world-message { text-align: left; }
+  .party-panel { padding: 9px; }
+  .party-panel h2 { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .party-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .overworld-controls { padding: 8px; font-size: .55rem; }
+  .d-pad { grid-template: repeat(2, 29px) / repeat(3, 34px); }
+  .retro-dialog { right: 8px; bottom: 8px; left: 8px; min-height: 125px; }
+}
