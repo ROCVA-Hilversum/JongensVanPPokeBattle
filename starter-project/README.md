@@ -7,6 +7,8 @@ Voor iedere nieuwe battle kiest de speler zes verschillende Pokémon uit de inge
 
 PokéAPI-details worden pas opgehaald wanneer de speler **Bekijk details** opent. De browser cachet responses 30 dagen in `localStorage` en voorkomt dubbele gelijktijdige requests. Bij een API- of opslagstoring blijven de 40 ingebouwde Pokémon, level-50-stats en vier fallback-moves bruikbaar. De level-50-stats gebruiken vaste IV 31, EV 0 en een neutrale nature. Moves in de details zijn level-up-moves uit generatie IX; de battle zelf blijft de bestaande eenvoudige aanval-/wisselregel gebruiken.
 
+De fallback-moves bevatten type, power, accuracy, category, PP en een korte effectbeschrijving. In een battle kies je een move; schade gebruikt physical/special-stats, STAB, accuracy en type-effectiviteit. De type-chart staat in `src/pokemon.php` (`getTypeEffectiveness`); immuniteit geeft 0× schade, resistentie 0,5× en zwakte 2× per verdedigend type. Statusmoves tonen hun effectbeschrijving in de Battle Log, maar statuscondities en statveranderingen worden nog niet als battle-mechaniek toegepast.
+
 ## Starten
 ```bash
 php -S localhost:8000

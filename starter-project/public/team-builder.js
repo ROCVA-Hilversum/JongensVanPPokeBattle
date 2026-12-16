@@ -215,7 +215,9 @@
           ${move.type ? `<span class="type-badge type-${escapeHtml(move.type.toLowerCase())}">${escapeHtml(move.type)}</span>` : ''}
           ${move.power !== null ? `<span>Power ${escapeHtml(move.power)}</span>` : ''}
           ${move.accuracy !== null ? `<span>Accuracy ${escapeHtml(move.accuracy)}%</span>` : ''}
+          ${move.category ? `<span>${escapeHtml(titleCase(move.category))}</span>` : ''}
           ${move.pp !== null ? `<span>PP ${escapeHtml(move.pp)}</span>` : ''}
+          ${move.effect ? `<span>${escapeHtml(move.effect)}</span>` : ''}
         </li>`).join('')}</ul>`
       : '<p>Geen level-up-aanvallen gevonden voor generatie IX op level 50.</p>';
 

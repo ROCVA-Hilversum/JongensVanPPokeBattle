@@ -38,7 +38,16 @@ function startGame(?array $team = null): void
             'max_hp' => 110,
             'attack' => 12,
             'defense' => 5,
-            'pokemon_id' => 95
+            'pokemon_id' => 95,
+            'level' => 50,
+            'types' => ['rock', 'ground'],
+            'stats' => ['attack' => 45, 'defense' => 120, 'specialAttack' => 30, 'specialDefense' => 45],
+            'moves' => [
+                ['name' => 'Rock Throw', 'type' => 'Rock', 'power' => 50, 'accuracy' => 90, 'category' => 'physical', 'pp' => 15, 'effect' => null],
+                ['name' => 'Bulldoze', 'type' => 'Ground', 'power' => 60, 'accuracy' => 100, 'category' => 'physical', 'pp' => 20, 'effect' => 'May lower the target’s Speed.'],
+                ['name' => 'Tackle', 'type' => 'Normal', 'power' => 40, 'accuracy' => 100, 'category' => 'physical', 'pp' => 35, 'effect' => null],
+                ['name' => 'Rock Slide', 'type' => 'Rock', 'power' => 75, 'accuracy' => 90, 'category' => 'physical', 'pp' => 10, 'effect' => 'May make the target flinch.']
+            ]
         ],
         'message' => 'Een wild Steenknal verschijnt!',
         'winner' => null,
@@ -99,9 +108,32 @@ function handleAction(array $formData): void
         return;
     }
 
-    $damage = calculateDamage($game['player'], $game['opponent']);
-    $game['opponent']['hp'] = max(0, (int)$game['opponent']['hp'] - $damage);
-    addBattleLog($game, $game['player']['name'] . ' valt aan en doet ' . $damage . ' schade!');
+    $moveIndex = isset($formData['move_index']) ? filter_var($formData['move_index'], FILTER_VALIDATE_INT) : false;
+    if ($moveIndex === false || !isset($game['player']['moves'][$moveIndex])) {
+        $moveIndex = 0;
+        foreach ($game['player']['moves'] as $index => $candidateMove) {
+            if ($candidateMove['category'] !== 'status') {
+                $moveIndex = $index;
+                break;
+            }
+        }
+    }
+
+    $move = $game['player']['moves'][$moveIndex];
+    $result = calculateMoveDamage($game['player'], $game['opponent'], $move);
+    if (!$result['hit']) {
+        addBattleLog($game, $game['player']['name'] . ' gebruikt ' . $move['name'] . ', maar mist!');
+    } elseif ($move['category'] === 'status') {
+        $effect = isset($move['effect']) && $move['effect'] !== null ? ' Effect: ' . $move['effect'] : '';
+        addBattleLog($game, $game['player']['name'] . ' gebruikt ' . $move['name'] . '.' . $effect);
+    } else {
+        $damage = $result['damage'];
+        $game['opponent']['hp'] = max(0, (int)$game['opponent']['hp'] - $damage);
+        $effectivenessMessage = $result['effectiveness'] === 0.0
+            ? ' Het heeft geen effect.'
+            : ($result['effectiveness'] > 1.0 ? ' Het is super effectief!' : ($result['effectiveness'] < 1.0 ? ' Het is niet erg effectief.' : ''));
+        addBattleLog($game, $game['player']['name'] . ' gebruikt ' . $move['name'] . ' en doet ' . $damage . ' schade!' . $effectivenessMessage);
+    }
 
     if (isDefeated($game['opponent'])) {
         $game['winner'] = 'player';
@@ -109,9 +141,58 @@ function handleAction(array $formData): void
         return;
     }
 
-    $counterDamage = calculateDamage($game['opponent'], $game['player']);
-    $game['player']['hp'] = max(0, (int)$game['player']['hp'] - $counterDamage);
-    addBattleLog($game, $game['opponent']['name'] . ' slaat terug en doet ' . $counterDamage . ' schade!');
+    performOpponentAttack($game);
+}
+
+function calculateMoveDamage(array $attacker, array $defender, array $move): array
+{
+    $accuracy = $move['accuracy'] ?? 100;
+    if ($accuracy !== null && random_int(1, 100) > $accuracy) {
+        return ['hit' => false, 'damage' => 0, 'effectiveness' => 1.0];
+    }
+
+    if ($move['category'] === 'status' || $move['power'] === null) {
+        return ['hit' => true, 'damage' => 0, 'effectiveness' => 1.0];
+    }
+
+    $effectiveness = getTypeEffectiveness($move['type'], $defender['types'] ?? []);
+    if ($effectiveness === 0.0) {
+        return ['hit' => true, 'damage' => 0, 'effectiveness' => 0.0];
+    }
+
+    $attackStat = $move['category'] === 'physical' ? 'attack' : 'specialAttack';
+    $defenseStat = $move['category'] === 'physical' ? 'defense' : 'specialDefense';
+    $attack = (int)($attacker['stats'][$attackStat] ?? $attacker['attack'] ?? 10);
+    $defense = max(1, (int)($defender['stats'][$defenseStat] ?? $defender['defense'] ?? 1));
+    $level = (int)($attacker['level'] ?? 50);
+    $baseDamage = (int)floor((floor((2 * $level / 5 + 2) * $move['power'] * $attack / $defense) / 50) + 2);
+    $stab = in_array(strtolower($move['type']), array_map('strtolower', $attacker['types'] ?? []), true) ? 1.5 : 1.0;
+    $randomFactor = random_int(85, 100) / 100;
+    $damage = max(1, (int)floor($baseDamage * $stab * $effectiveness * $randomFactor));
+
+    return ['hit' => true, 'damage' => $damage, 'effectiveness' => $effectiveness];
+}
+
+function performOpponentAttack(array &$game): void
+{
+    $moves = $game['opponent']['moves'] ?? [];
+    if ($moves === []) {
+        addBattleLog($game, $game['opponent']['name'] . ' kan geen aanval uitvoeren.');
+        return;
+    }
+
+    $move = $moves[array_rand($moves)];
+    $result = calculateMoveDamage($game['opponent'], $game['player'], $move);
+    if ($move['category'] === 'status' || !$result['hit'] || $result['effectiveness'] === 0.0) {
+        addBattleLog($game, $game['opponent']['name'] . ' gebruikt ' . $move['name'] . ', maar doet geen schade.');
+    } else {
+        $damage = $result['damage'];
+        $game['player']['hp'] = max(0, (int)$game['player']['hp'] - $damage);
+        $effectivenessMessage = $result['effectiveness'] > 1.0
+            ? ' Het is super effectief!'
+            : ($result['effectiveness'] < 1.0 ? ' Het is niet erg effectief.' : '');
+        addBattleLog($game, $game['opponent']['name'] . ' gebruikt ' . $move['name'] . ' en doet ' . $damage . ' schade!' . $effectivenessMessage);
+    }
 
     if (isDefeated($game['player'])) {
         if (hasAvailableReserve($game)) {
@@ -121,15 +202,6 @@ function handleAction(array $formData): void
             addBattleLog($game, $game['player']['name'] . ' is verslagen. ' . $game['opponent']['name'] . ' heeft gewonnen!');
         }
     }
-}
-
-function calculateDamage(array $attacker, array $defender): int
-{
-    $attack = (int)($attacker['attack'] ?? 10);
-    $defense = (int)($defender['defense'] ?? 0);
-    $variation = random_int(-3, 3);
-
-    return max(1, $attack + $variation - $defense);
 }
 
 function isDefeated(array $monster): bool
@@ -181,18 +253,7 @@ function switchMonster(array &$game): void
         $game['reserve'][] = $oldPlayer;
         addBattleLog($game, $game['player']['name'] . ' komt in de arena!');
 
-        $counterDamage = calculateDamage($game['opponent'], $game['player']);
-        $game['player']['hp'] = max(0, (int)$game['player']['hp'] - $counterDamage);
-        addBattleLog($game, $game['opponent']['name'] . ' gebruikt de wisselbeurt voor ' . $counterDamage . ' schade!');
-
-        if (isDefeated($game['player'])) {
-            if (hasAvailableReserve($game)) {
-                addBattleLog($game, $game['player']['name'] . ' is verslagen. Kies Wisselen om door te gaan.');
-            } else {
-                $game['winner'] = 'opponent';
-                addBattleLog($game, $game['player']['name'] . ' is verslagen. ' . $game['opponent']['name'] . ' heeft gewonnen!');
-            }
-        }
+        performOpponentAttack($game);
         return;
     }
 
@@ -211,18 +272,7 @@ function switchMonster(array &$game): void
     $game['reserve'] = $oldPlayer;
     addBattleLog($game, $game['player']['name'] . ' komt in de arena!');
 
-    $counterDamage = calculateDamage($game['opponent'], $game['player']);
-    $game['player']['hp'] = max(0, (int)$game['player']['hp'] - $counterDamage);
-    addBattleLog($game, $game['opponent']['name'] . ' gebruikt de wisselbeurt voor ' . $counterDamage . ' schade!');
-
-    if (isDefeated($game['player'])) {
-        if (hasAvailableReserve($game)) {
-            addBattleLog($game, $game['player']['name'] . ' is verslagen. Kies Wisselen om door te gaan.');
-        } else {
-            $game['winner'] = 'opponent';
-            addBattleLog($game, $game['player']['name'] . ' is verslagen. ' . $game['opponent']['name'] . ' heeft gewonnen!');
-        }
-    }
+    performOpponentAttack($game);
 }
 
 function addBattleLog(array &$game, string $message): void

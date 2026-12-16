@@ -106,14 +106,20 @@ if ($hasGame) {
     <?php endforeach; ?>
   </div>
   <form class="actions" method="post">
-    <button type="submit" name="action" value="attack" class="primary"<?= $isFinished ? ' disabled' : '' ?>>⚡ Aanvallen</button>
+    <input type="hidden" name="action" value="attack">
+    <?php foreach ($player['moves'] as $index => $move): ?>
+      <button type="submit" name="move_index" value="<?= (int)$index ?>" class="primary move-button"<?= $isFinished ? ' disabled' : '' ?>>
+        <?= htmlspecialchars((string)$move['name'], ENT_QUOTES, 'UTF-8') ?>
+        <small><?= htmlspecialchars((string)$move['type'], ENT_QUOTES, 'UTF-8') ?> · <?= $move['power'] === null ? 'Status' : 'Power ' . (int)$move['power'] ?></small>
+      </button>
+    <?php endforeach; ?>
     <button type="submit" name="action" value="switch"<?= $isFinished ? ' disabled' : '' ?>>↔ Wisselen</button>
     <button type="submit" name="action" value="reset">↻ Nieuw team</button>
   </form></section>
   <?php if ($isFinished): ?>
     <p class="hint">Het gevecht is afgelopen: <?= $game['winner'] === 'player' ? 'jij hebt gewonnen!' : 'de tegenstander heeft gewonnen.' ?> Stel een nieuw team samen om opnieuw te spelen.</p>
   <?php else: ?>
-    <p class="hint">Aanvallen verlagen de HP van je tegenstander. Wisselen stuurt de volgende beschikbare team-Pokémon in.</p>
+    <p class="hint">Kies een move; type-effectiviteit beïnvloedt de schade. Wisselen stuurt de volgende beschikbare team-Pokémon in.</p>
   <?php endif; ?>
 </main>
 <?php endif; ?>
